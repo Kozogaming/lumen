@@ -513,10 +513,57 @@ pub const TAIGA: Theme = Theme {
 };
 
 /// Horizon's own theme's line in Settings.
+/// Lumen Midnight's night: a deep blue-black sky with an electric blue accent, no moving effects.
+pub const LUMEN_DARK: Night = Night {
+    sky: [0x02030a, 0x040815, 0x071226, 0x0a1c3c, 0x0f2c5a, 0x1c4a8a],
+    page: 0x03060f,
+    side: 0x02040a,
+    card: 0x080f1f,
+    card_alpha: 0.90,
+    card_hi: 0x0f1a33,
+    card_hi_alpha: 0.94,
+    stroke: 0x7fb2ff,
+    stroke_alpha: 0.16,
+    rule_alpha: 0.10,
+    ink: 0xeaf2ff,
+    ink_soft: 0xc3d3ee,
+    muted: 0x93a8cc,
+    accent: 0x4d8dff,
+    accent_hi: 0x8fb8ff,
+    on_accent: 0x04112a,
+    success: 0x7ee0a8,
+    warn: 0xffd37a,
+    danger: 0xff9aa8,
+    dark: true,
+    art: SkyArt {
+        sun: [0xdbe8ff, 0x9fc2ff, 0x5b8fe8],
+        far: 0x08204a,
+        near: 0x030b1c,
+        cloud: [0x0a2a5a, 0x103a78, 0x2a5fa8],
+        lit: [0x16407e, 0x2562b0, 0x5a97dc],
+        shade: 0x041430,
+        star: 0xe6f0ff,
+        mood: Mood::Plain,
+        land: Land::Plain,
+    },
+};
+
+/// Lumen Midnight: the Lumen launcher's own look, deep blue and electric blue on glass pages.
+pub const LUMEN_MIDNIGHT: Theme = Theme {
+    id: "lumen_midnight",
+    name: "Lumen Midnight",
+    description: "Deep blue night, electric light",
+    sky: LUMEN_DARK.sky,
+    accent: ThemeAccent::Colour(0x4d8dff),
+    palette: Some(&LUMEN_DARK),
+    look: Look::Painted,
+};
+
 pub const HORIZON_DESCRIPTION: &str = "The pixel sunset";
 
 /// The launcher themes past Horizon's own sky: the featured families first, then the older ones.
-pub const THEMES: [Theme; 10] = [
+pub const THEMES: [Theme; 11] = [
+    LUMEN_MIDNIGHT,
     SUNRISE,
     HYPR_NEON,
     DEEP_OCEAN,

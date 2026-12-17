@@ -315,7 +315,14 @@ impl Settings {
 
     pub(super) fn load_from(path: &Path) -> Self {
         let text = fs::read_to_string(path).unwrap_or_default();
-        Self::from_saved(&text, installed).0
+        let first_run = text.trim().is_empty();
+        let mut settings = Self::from_saved(&text, installed).0;
+        if first_run {
+            // Lumen: a new install starts on its own theme and accent.
+            settings.theme = Some(crate::themes::LUMEN_MIDNIGHT.id.to_owned());
+            settings.accent = crate::themes::LUMEN_MIDNIGHT.accent.accent();
+        }
+        settings
     }
 
     /// Reads settings for operations that must preserve existing data on any read failure.
